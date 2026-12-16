@@ -9,10 +9,6 @@ on:
       tag:
         description: "Tag to release, e.g. v1.2.0"
         required: true
-      bundle_audio:
-        description: "Bundle the Hariharan recording (needs the rights to it)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -49,12 +45,6 @@ jobs:
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
-
-      # The recording is not in the repository. It is fetched only when asked for,
-      # because it is a commercial release with no licence attached.
-      - name: Fetch the recording
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.bundle_audio) || vars.BUNDLE_AUDIO == 'true' }}
-        run: ./scripts/fetch_audio.sh
 
       - name: Build release APK
         run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
@@ -100,5 +90,6 @@ jobs:
             so it installs over earlier builds of the same app. It is not a Play key.
 
             The words of the chalisa are public domain. The Hariharan recording is a
-            T-Series release and is **not** included in this build; the app runs as a
-            complete reader without it.
+            T-Series release and **is** bundled in this build, so the reader works
+            offline for good — see the rights note in the repository README before you
+            redistribute it.

@@ -71,12 +71,10 @@ Grab the APK from [Releases](../../releases) and open it on your phone
 ```bash
 git clone https://github.com/crazy-crazy-0/Hanuman-chalisa-odia.git
 cd Hanuman-chalisa-odia
-
-# optional: add the recording (see the note on rights below)
-./scripts/fetch_audio.sh
-
 ./gradlew :app:assembleDebug
 ```
+
+The recording is in the repository, so there is nothing to fetch before building.
 
 The APK lands in `app/build/outputs/apk/debug/app-debug.apk`.
 
@@ -128,10 +126,14 @@ The recording is the T-Series release sung by **Hariharan** (music Lalit Sen and
 Chander, 1992), 9:41.75 long.
 
 **Rights:** the words of the chalisa are public domain; this recording is not. It is
-*not* committed to this repository. `scripts/fetch_audio.sh` downloads it from
-[archive.org](https://archive.org/details/hanuman-chalisa-hariharan) — that upload has
-no licence attached, so bundling it into an app you distribute needs permission from
-T-Series, or a recording you own.
+committed to this repository on purpose — the app is useless as a listen-along reader if
+the audio disappears from the internet, and the archive.org copy is a user upload that
+could go at any time. That makes the file public, so treat this repository as personal
+archive rather than a distributable product: publishing an APK that contains the
+recording needs permission from T-Series, or a recording you own.
+
+`scripts/fetch_audio.sh` is still there for the case where the file is missing or was
+replaced; it downloads the same recording and checks its MD5.
 
 **Timings** are per sung line. Two independent sync sheets for this exact performance
 were used and cross-checked against each other and against the official T-Series

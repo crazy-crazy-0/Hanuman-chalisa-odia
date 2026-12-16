@@ -1,19 +1,16 @@
 # audio/
 
-The recording is **not committed here**.
+`chalisa_odia.json` points at `hanuman_chalisa_hariharan.mp3` — the Hariharan recording
+of the Hanuman Chalisa (T-Series, 1992), 9:41.75, 23 MB.
 
-`chalisa_odia.json` points at `hanuman_chalisa_hariharan.mp3`, but the file itself is a
-commercial T-Series release (Hariharan, 1992) and the archive.org copy carries no
-licence, so it does not belong in a public repository.
+**The file is committed here on purpose.** The app is a listen-along reader: if the
+recording disappears from the internet, the app loses its whole point. The archive.org
+copy this came from is a user upload with no licence attached, so it could vanish at any
+time. Keeping the file in the repository is what makes the app survive that.
 
-To build the full app, from the repository root:
+The consequence: this repository now contains a commercial sound recording, so it is a
+personal archive rather than a distributable product. Distributing an APK built from it
+needs permission from T-Series, or a recording you own. See the README.
 
-```bash
-./scripts/fetch_audio.sh
-```
-
-The app works without it — it becomes a complete reader with the text, the meanings
-and the paath counter, and simply hides the player.
-
-Read [Audio and Sync](../../../../wiki/05-Audio-and-Sync) before you distribute a build
-that contains the recording.
+`scripts/fetch_audio.sh` re-downloads the same file and checks its MD5, for the case
+where it is missing from a checkout or you want to confirm it is the same master.
