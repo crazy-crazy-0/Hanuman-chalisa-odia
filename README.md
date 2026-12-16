@@ -74,7 +74,7 @@ cd Hanuman-chalisa-odia
 ./gradlew :app:assembleDebug
 ```
 
-The recording is in the repository, so there is nothing to fetch before building.
+The recording is in the repository, so nothing is fetched before building.
 
 The APK lands in `app/build/outputs/apk/debug/app-debug.apk`.
 
@@ -84,6 +84,23 @@ Build Tools 36+. `compileSdk = 37` with `compileSdkMinor = 2`, `targetSdk = 36`,
 
 Without the recording the app still builds and runs as a complete reader — the player
 simply does not appear. That is deliberate: the audio is optional, the text is not.
+
+## Dependencies — the app fetches nothing
+
+At runtime this app has **no external dependencies at all**: no INTERNET permission, no
+HTTP client, no WebView, no first-run download, no remote config. The text, the meanings
+and the recording all live inside the APK, so the app behaves exactly as it does today
+even if every URL in this README stops resolving.
+
+Building is a different thing, and unavoidably so. Gradle downloads the Android Gradle
+plugin, Kotlin and the Compose/AndroidX libraries from Google Maven and Maven Central on
+the first build, and the wrapper downloads Gradle itself. Those are the tools that
+*produce* the APK, not something the APK needs to run — every Android project works this
+way. After one successful build the toolchain sits in your Gradle cache, and
+`./gradlew --offline :app:assembleDebug` builds with no network at all.
+
+The GitHub Actions workflow is only for publishing releases; it is not needed to build
+or to use the app.
 
 ## Stack
 
@@ -132,8 +149,8 @@ could go at any time. That makes the file public, so treat this repository as pe
 archive rather than a distributable product: publishing an APK that contains the
 recording needs permission from T-Series, or a recording you own.
 
-`scripts/fetch_audio.sh` is still there for the case where the file is missing or was
-replaced; it downloads the same recording and checks its MD5.
+There is nothing to download, at build time or at run time: the recording is a file in
+this repository.
 
 **Timings** are per sung line. Two independent sync sheets for this exact performance
 were used and cross-checked against each other and against the official T-Series

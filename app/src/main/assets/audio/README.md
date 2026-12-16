@@ -8,9 +8,9 @@ recording disappears from the internet, the app loses its whole point. The archi
 copy this came from is a user upload with no licence attached, so it could vanish at any
 time. Keeping the file in the repository is what makes the app survive that.
 
+Nothing is downloaded to get it here: no build step, no first run, no script. The APK
+ships with it inside.
+
 The consequence: this repository now contains a commercial sound recording, so it is a
 personal archive rather than a distributable product. Distributing an APK built from it
 needs permission from T-Series, or a recording you own. See the README.
-
-`scripts/fetch_audio.sh` re-downloads the same file and checks its MD5, for the case
-where it is missing from a checkout or you want to confirm it is the same master.
